@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Matematik Akrobatı ile ters işlemleri öğren! Toplama ve çıkarma ilişkisini eğlenceli bir oyunla keşfet.">
+  <title>Matematik Akrobatı - Ters İşlemler Oyunu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== START SCREEN ===== -->
+  <div id="start-screen" class="screen active">
+    <div class="start-content">
+      <h1 class="game-logo">🤸 Matematik Akrobatı</h1>
+      <p class="game-subtitle">Ters İşlemler Oyunu</p>
+      <p class="game-description">Toplama ve çıkarma ilişkisini<br>akrobatımızla birlikte öğren!</p>
+      <button id="start-btn" class="btn-primary" onclick="startGame()">
+        <span>🎪</span> Oyuna Başla
+      </button>
+    </div>
+    <div class="start-decorations">
+      <div class="float-emoji e1">⭐</div>
+      <div class="float-emoji e2">🎈</div>
+      <div class="float-emoji e3">🎉</div>
+      <div class="float-emoji e4">✨</div>
+      <div class="float-emoji e5">🌟</div>
+    </div>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="game-screen" class="screen">
+    <!-- Header / Scoreboard -->
+    <header id="scoreboard">
+      <div class="score-item">
+        <span class="score-icon">⭐</span>
+        <span id="score-value" class="score-number">0</span>
+      </div>
+      <div class="score-item lives">
+        <span id="rope-ind-1" class="rope-indicator active">🔗</span>
+        <span id="rope-ind-2" class="rope-indicator active">🔗</span>
+      </div>
+      <div class="score-item">
+        <span class="score-icon">📝</span>
+        <span>Soru <span id="question-number">1</span></span>
+      </div>
+    </header>
+
+    <!-- ===== UNIFIED SCENE SVG ===== -->
+    <div id="scene">
+      <svg id="scene-svg" viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8845a" />
+            <stop offset="100%" stop-color="#7a4a1e" />
+          </linearGradient>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e056a0" />
+            <stop offset="100%" stop-color="#c0458a" />
+          </linearGradient>
+          <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8b5cf6" />
+            <stop offset="100%" stop-color="#6d28d9" />
+          </linearGradient>
+        </defs>
+
+        <!-- Beam (horizontal bar at top) -->
+        <rect class="beam-bar" x="50" y="0" width="200" height="16" rx="8" fill="url(#beamGrad)" />
+        <!-- Beam shadow -->
+        <rect x="58" y="13" width="184" height="5" rx="2.5" fill="rgba(0,0,0,0.15)" />
+
+        <!-- LEFT ROPE: beam → left foot -->
+        <line id="rope-left" class="rope-line" x1="92" y1="16" x2="130" y2="85" />
+        <!-- RIGHT ROPE: beam → right foot -->
+        <line id="rope-right" class="rope-line" x1="208" y1="16" x2="170" y2="85" />
+
+        <!-- ===== ACROBAT GROUP ===== -->
+        <g id="acrobat-group">
+          <!-- Legs: feet at top, hips at bottom -->
+          <line class="limb leg" x1="130" y1="85" x2="140" y2="125" />
+          <line class="limb leg" x1="170" y1="85" x2="160" y2="125" />
+
+          <!-- Feet / ankle wraps at rope attachment points -->
+          <circle class="foot-wrap" cx="130" cy="85" r="5" />
+          <circle class="foot-wrap" cx="170" cy="85" r="5" />
+
+          <!-- Body (leotard) -->
+          <rect class="body" x="130" y="122" width="40" height="55" rx="12" fill="url(#bodyGrad)" />
+          <!-- Costume stripes -->
+          <line class="costume-stripe" x1="130" y1="137" x2="170" y2="137" />
+          <line class="costume-stripe" x1="130" y1="149" x2="170" y2="149" />
+          <line class="costume-stripe" x1="130" y1="161" x2="170" y2="161" />
+
+          <!-- Arms (hanging down from shoulders) -->
+          <line class="limb arm" x1="130" y1="134" x2="108" y2="186" />
+          <line class="limb arm" x1="170" y1="134" x2="192" y2="186" />
+          <!-- Hands -->
+          <circle class="hand" cx="108" cy="188" r="5" />
+          <circle class="hand" cx="192" cy="188" r="5" />
+
+          <!-- Head (at bottom since upside down) -->
+          <circle class="head" cx="150" cy="202" r="23" />
+          <!-- Mouth (near chin = TOP of upside-down head) -->
+          <path id="mouth" class="mouth" d="M 143 192 Q 150 184 157 192" />
+          <!-- Cheeks (blush) -->
+          <circle class="cheek" cx="136" cy="200" r="5" />
+          <circle class="cheek" cx="164" cy="200" r="5" />
+          <!-- Eyes (near forehead = BOTTOM of upside-down head) -->
+          <circle class="eye" cx="142" cy="209" r="3.5" />
+          <circle class="eye" cx="158" cy="209" r="3.5" />
+          <!-- Pupils -->
+          <circle class="pupil" cx="142" cy="209" r="1.8" />
+          <circle class="pupil" cx="158" cy="209" r="1.8" />
+
+          <!-- Hat / Cap -->
+          <ellipse class="hat-brim" cx="150" cy="225" rx="17" ry="6" fill="url(#hatGrad)" />
+          <rect class="hat-top" x="139" y="225" width="22" height="13" rx="4" fill="url(#hatGrad)" />
+          <!-- Hat pom-pom -->
+          <circle class="hat-pom" cx="150" cy="240" r="4" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Question Board -->
+    <div id="question-board">
+      <div class="board-inner">
+        <span id="q-part1" class="q-segment"></span>
+        <span id="q-operator" class="q-segment q-op"></span>
+        <span id="q-part2" class="q-segment"></span>
+        <span id="q-equals" class="q-segment">=</span>
+        <span id="q-result" class="q-segment"></span>
+      </div>
+    </div>
+
+    <!-- Feedback Area -->
+    <div id="feedback" class="feedback hidden">
+      <span id="feedback-text"></span>
+    </div>
+
+    <!-- Answer Options -->
+    <div id="options">
+      <button class="option-btn" id="opt-0" onclick="checkAnswer(0)"></button>
+      <button class="option-btn" id="opt-1" onclick="checkAnswer(1)"></button>
+      <button class="option-btn" id="opt-2" onclick="checkAnswer(2)"></button>
+      <button class="option-btn" id="opt-3" onclick="checkAnswer(3)"></button>
+    </div>
+
+    <!-- Confetti container -->
+    <div id="confetti-container"></div>
+  </div>
+
+  <!-- ===== GAME OVER SCREEN ===== -->
+  <div id="gameover-screen" class="screen">
+    <div class="gameover-content">
+      <div class="gameover-emoji">😢</div>
+      <h2 class="gameover-title">Oyun Bitti!</h2>
+      <p class="gameover-stats">Toplam Puanın: <strong id="final-score">0</strong></p>
+      <p class="gameover-stats">Doğru Cevap: <strong id="final-correct">0</strong></p>
+      <button class="btn-primary" onclick="restartGame()">
+        <span>🔄</span> Tekrar Oyna
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

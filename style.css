@@ -1,0 +1,599 @@
+/* ========================================
+   AKROBAT - TERS İŞLEMLER OYUNU
+   Design System & Styles
+   ======================================== */
+
+/* --- CSS Variables / Design Tokens --- */
+:root {
+  --bg-gradient-1: #0f0c29;
+  --bg-gradient-2: #302b63;
+  --bg-gradient-3: #24243e;
+  --primary: #f7b731;
+  --primary-glow: rgba(247, 183, 49, 0.4);
+  --secondary: #e056a0;
+  --accent: #45e6b0;
+  --danger: #fc5c65;
+  --danger-glow: rgba(252, 92, 101, 0.4);
+  --success: #26de81;
+  --success-glow: rgba(38, 222, 129, 0.4);
+  --text: #f0f0f0;
+  --text-muted: #a0a0c0;
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --skin-color: #ffcc99;
+  --rope-color: #c8a86e;
+  --font: 'Fredoka', sans-serif;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font);
+  background: linear-gradient(135deg, var(--bg-gradient-1), var(--bg-gradient-2), var(--bg-gradient-3));
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* --- Screens --- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ===========================
+   START SCREEN
+   =========================== */
+.start-content {
+  text-align: center;
+  z-index: 2;
+  animation: fadeInUp 0.8s ease;
+}
+
+.game-logo {
+  font-size: 4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.2em;
+  letter-spacing: 2px;
+}
+
+.game-subtitle {
+  font-size: 1.4rem;
+  color: var(--accent);
+  font-weight: 500;
+  margin-bottom: 1em;
+  letter-spacing: 1px;
+}
+
+.game-description {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 2em;
+}
+
+.btn-primary {
+  font-family: var(--font);
+  font-size: 1.3rem;
+  font-weight: 600;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary), #f09819);
+  color: #1a1a2e;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 6px 24px var(--primary-glow);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 36px var(--primary-glow);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Floating emojis */
+.start-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.float-emoji {
+  position: absolute;
+  font-size: 2rem;
+  animation: floatAround 6s ease-in-out infinite;
+  opacity: 0.6;
+}
+.e1 { top: 10%; left: 10%; animation-delay: 0s; }
+.e2 { top: 20%; right: 12%; animation-delay: 1.2s; }
+.e3 { bottom: 15%; left: 15%; animation-delay: 2.4s; }
+.e4 { bottom: 25%; right: 18%; animation-delay: 0.6s; }
+.e5 { top: 50%; left: 50%; animation-delay: 1.8s; }
+
+@keyframes floatAround {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(10deg); }
+  50% { transform: translateY(-10px) rotate(-5deg); }
+  75% { transform: translateY(-25px) rotate(8deg); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   GAME SCREEN
+   =========================== */
+#game-screen {
+  justify-content: flex-start;
+  padding: 16px 16px 24px;
+  gap: 8px;
+}
+
+/* --- Header / Scoreboard --- */
+#scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 500px;
+  padding: 10px 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.score-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.score-icon { font-size: 1.2rem; }
+.score-number {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.rope-indicator {
+  font-size: 1.3rem;
+  transition: var(--transition);
+}
+.rope-indicator.broken {
+  opacity: 0.25;
+  filter: grayscale(1);
+  text-decoration: line-through;
+}
+
+/* ===========================
+   SCENE (Unified SVG)
+   =========================== */
+#scene {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#scene-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.25));
+}
+
+/* --- Beam --- */
+.beam-bar {
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.3));
+}
+
+/* --- Ropes (SVG lines) --- */
+.rope-line {
+  stroke: var(--rope-color);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 10 4;
+  transition: opacity 0.3s ease;
+}
+
+.rope-line.snapped {
+  animation: ropeSnap 0.6s ease forwards;
+}
+
+@keyframes ropeSnap {
+  0% { opacity: 1; stroke-dashoffset: 0; }
+  40% { opacity: 0.6; stroke-dashoffset: 15; }
+  100% { opacity: 0; stroke-dashoffset: 50; }
+}
+
+/* --- Acrobat SVG Parts --- */
+.limb {
+  stroke: var(--skin-color);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.foot-wrap {
+  fill: var(--skin-color);
+  stroke: #d4a76a;
+  stroke-width: 2;
+}
+
+.body {
+  stroke: #c0458a;
+  stroke-width: 2;
+}
+
+.costume-stripe {
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2;
+}
+
+.head {
+  fill: var(--skin-color);
+  stroke: #e6b980;
+  stroke-width: 2;
+}
+
+.cheek {
+  fill: rgba(255, 130, 130, 0.35);
+}
+
+.eye {
+  fill: #ffffff;
+  stroke: #2d3436;
+  stroke-width: 1;
+}
+
+.pupil {
+  fill: #2d3436;
+}
+
+.mouth {
+  fill: none;
+  stroke: #e17055;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.hand {
+  fill: var(--skin-color);
+  stroke: #e6b980;
+  stroke-width: 1.5;
+}
+
+.hat-pom {
+  fill: #fbbf24;
+  stroke: #f59e0b;
+  stroke-width: 1;
+}
+
+/* ===========================
+   ACROBAT ANIMATIONS (SVG)
+   =========================== */
+#acrobat-group {
+  transform-origin: 150px 85px;
+  transition: transform 0.5s ease;
+}
+
+/* Swing on correct answer */
+#acrobat-group.swing {
+  animation: acrobatSwing 1s ease-in-out;
+  transform-origin: 150px 85px;
+}
+
+@keyframes acrobatSwing {
+  0%   { transform: rotate(0deg); }
+  15%  { transform: rotate(18deg); }
+  35%  { transform: rotate(-14deg); }
+  50%  { transform: rotate(10deg); }
+  65%  { transform: rotate(-7deg); }
+  80%  { transform: rotate(4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Tilt when left rope snaps (pivot on RIGHT foot, left side drops DOWN) */
+#acrobat-group.tilt-right {
+  transform-origin: 170px 85px;
+  transform: rotate(-18deg);
+}
+
+/* Tilt when right rope snaps (pivot on LEFT foot) */
+#acrobat-group.tilt-left {
+  transform-origin: 130px 85px;
+  transform: rotate(-20deg);
+}
+
+/* Fall when both ropes snap */
+#acrobat-group.fall {
+  animation: acrobatFall 1.3s ease-in forwards;
+  transform-origin: 150px 85px;
+}
+
+@keyframes acrobatFall {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  20%  { transform: translateY(15px) rotate(10deg); opacity: 1; }
+  50%  { transform: translateY(100px) rotate(-25deg); opacity: 0.8; }
+  80%  { transform: translateY(280px) rotate(200deg); opacity: 0.4; }
+  100% { transform: translateY(500px) rotate(400deg); opacity: 0; }
+}
+
+/* --- Question Board --- */
+#question-board {
+  width: 100%;
+  max-width: 420px;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 6px 28px rgba(247, 183, 49, 0.2);
+  animation: fadeInUp 0.5s ease;
+}
+.board-inner {
+  background: rgba(15, 12, 41, 0.92);
+  border-radius: 13px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+}
+.q-segment {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.q-op {
+  color: var(--accent);
+  font-size: 2.4rem;
+}
+.q-blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px dashed var(--primary);
+  color: var(--primary);
+  font-size: 2rem;
+  animation: pulseBorder 2s ease-in-out infinite;
+}
+@keyframes pulseBorder {
+  0%, 100% { border-color: var(--primary); box-shadow: 0 0 0 rgba(247,183,49,0); }
+  50% { border-color: var(--accent); box-shadow: 0 0 12px var(--primary-glow); }
+}
+
+/* --- Feedback --- */
+.feedback {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 8px 20px;
+  border-radius: 50px;
+  transition: var(--transition);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.feedback.hidden {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+.feedback.correct {
+  opacity: 1;
+  transform: translateY(0);
+  background: rgba(38, 222, 129, 0.15);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+.feedback.wrong {
+  opacity: 1;
+  transform: translateY(0);
+  background: rgba(252, 92, 101, 0.15);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  animation: headShake 0.5s ease;
+}
+
+@keyframes headShake {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-8px); }
+  30% { transform: translateX(6px); }
+  45% { transform: translateX(-4px); }
+  60% { transform: translateX(2px); }
+}
+
+/* --- Options --- */
+#options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.option-btn {
+  font-family: var(--font);
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 16px 12px;
+  border: 2px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: var(--transition);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.option-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent, rgba(255,255,255,0.05));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.option-btn:hover {
+  border-color: var(--primary);
+  background: rgba(247, 183, 49, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.option-btn:hover::before { opacity: 1; }
+
+.option-btn:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.option-btn.correct-pick {
+  border-color: var(--success) !important;
+  background: rgba(38, 222, 129, 0.2) !important;
+  box-shadow: 0 0 20px var(--success-glow);
+  animation: popIn 0.4s ease;
+}
+
+.option-btn.wrong-pick {
+  border-color: var(--danger) !important;
+  background: rgba(252, 92, 101, 0.2) !important;
+  box-shadow: 0 0 20px var(--danger-glow);
+  animation: headShake 0.5s ease;
+}
+
+.option-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@keyframes popIn {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* --- Confetti --- */
+#confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  border-radius: 2px;
+  animation: confettiFall 1.4s ease-out forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===========================
+   GAME OVER SCREEN
+   =========================== */
+.gameover-content {
+  text-align: center;
+  animation: fadeInUp 0.8s ease;
+}
+.gameover-emoji {
+  font-size: 5rem;
+  margin-bottom: 0.3em;
+  animation: floatAround 3s ease-in-out infinite;
+}
+.gameover-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--danger), #ff7675);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5em;
+}
+.gameover-stats {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 0.6em;
+}
+.gameover-stats strong {
+  color: var(--primary);
+  font-size: 1.4rem;
+}
+.gameover-content .btn-primary {
+  margin-top: 1.5em;
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 480px) {
+  .game-logo { font-size: 2.8rem; }
+  .game-subtitle { font-size: 1.1rem; }
+  #game-screen { padding: 10px 10px 16px; gap: 6px; }
+  #scoreboard { padding: 8px 14px; }
+  #scene { max-width: 280px; }
+  #scene-svg { max-width: 250px; }
+  .q-segment { font-size: 1.7rem; }
+  .q-blank { min-width: 44px; height: 44px; font-size: 1.5rem; }
+  .board-inner { padding: 14px 16px; gap: 8px; }
+  .option-btn { padding: 14px 10px; font-size: 1rem; }
+  #options { gap: 8px; }
+  .gameover-title { font-size: 2rem; }
+}
+
+@media (max-height: 700px) {
+  #scene { max-width: 260px; }
+  #scene-svg { max-width: 220px; }
+  .q-segment { font-size: 1.6rem; }
+  .option-btn { padding: 12px 8px; font-size: 0.95rem; }
+}
